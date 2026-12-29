@@ -146,7 +146,8 @@ If your Nextcloud is in maintenance mode, the adapter will not be able to fetch 
 
 ## Changelog
 ### **WORK IN PROGRESS**
-* (H5N1v2) Update dependencies
+* (H5N1v2) Update dependencies.
+* (H5N1v2) ci: replace macos-latest with ubuntu-24.04-arm in test matrix.
 
 ### 3.0.2 (2026-11-26)
 * (H5N1v2) fix: a server that fails during initialization no longer stops the monitoring of the other configured Nextcloud servers; the error is logged with the server name and the remaining servers are still processed
