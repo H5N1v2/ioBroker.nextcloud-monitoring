@@ -40,7 +40,6 @@ class NextcloudMonitoring extends utils.Adapter {
    * Initialisiert den Adapter und startet die Abfragen für alle konfigurierten Server.
    */
   async onReady() {
-    var _a;
     const config = this.config;
     const servers = config.servers || [];
     let configChanged = false;
@@ -78,7 +77,7 @@ class NextcloudMonitoring extends utils.Adapter {
     }
     try {
       const sysConfig = await this.getForeignObjectAsync("system.config");
-      this.systemLanguage = ((_a = sysConfig == null ? void 0 : sysConfig.common) == null ? void 0 : _a.language) || "en";
+      this.systemLanguage = sysConfig?.common?.language || "en";
     } catch {
       this.systemLanguage = "en";
     }
@@ -131,8 +130,8 @@ class NextcloudMonitoring extends utils.Adapter {
     let storedServers;
     try {
       const instanceObject = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
-      const native = instanceObject == null ? void 0 : instanceObject.native;
-      storedServers = native == null ? void 0 : native.servers;
+      const native = instanceObject?.native;
+      storedServers = native?.servers;
     } catch (error) {
       this.log.debug(`Could not read the own instance object: ${String(error)}`);
       return 0;
@@ -143,7 +142,7 @@ class NextcloudMonitoring extends utils.Adapter {
     let repaired = 0;
     for (let i = 0; i < servers.length; i++) {
       const stored = storedServers[i];
-      const resolution = (0, import_serverToken.resolveServerToken)(servers[i].token, stored == null ? void 0 : stored.token);
+      const resolution = (0, import_serverToken.resolveServerToken)(servers[i].token, stored?.token);
       if (!resolution.needsEncryption) {
         continue;
       }
@@ -201,7 +200,7 @@ class NextcloudMonitoring extends utils.Adapter {
         await this.updateNextcloudData(cleanId, apiClient, server);
         this.log.debug(`updateAllServers: finished processing ${cleanId}`);
       } catch (error) {
-        const failedServer = (server == null ? void 0 : server.name) || (server == null ? void 0 : server.domain) || "Unknown";
+        const failedServer = server?.name || server?.domain || "Unknown";
         this.log.error(
           `Error while processing server "${failedServer}": ${error instanceof Error ? error.message : String(error)}`
         );
@@ -220,7 +219,6 @@ class NextcloudMonitoring extends utils.Adapter {
    * @param server Server configuration object, used for widget settings and logging
    */
   async updateNextcloudData(serverId, apiClient, server) {
-    var _a, _b;
     try {
       this.log.debug(`updateNextcloudData: fetching data for ${serverId}`);
       const response = await apiClient.fetchData();
@@ -428,14 +426,14 @@ class NextcloudMonitoring extends utils.Adapter {
           this.createdStates.add(channelId);
         }
       }
-      if (!((_a = response == null ? void 0 : response.ocs) == null ? void 0 : _a.data)) {
+      if (!response?.ocs?.data) {
         this.log.warn(`Unexpected API response from Nextcloud (${serverId})`);
         return;
       }
       const data = response.ocs.data;
       const nc = data.nextcloud;
       this.log.debug(`updateNextcloudData: received data keys for ${serverId}: ${Object.keys(data).join(", ")}`);
-      if (nc == null ? void 0 : nc.system) {
+      if (nc?.system) {
         const sys = nc.system;
         await this.setAndCreateState(
           `${serverId}.system.current_version`,
@@ -560,13 +558,13 @@ class NextcloudMonitoring extends utils.Adapter {
           await this.setAndCreateState(
             `${serverId}.apps.available_new_version`,
             "Available New Version",
-            (_b = sys.update.available_version) != null ? _b : "0",
+            sys.update.available_version ?? "0",
             "string",
             "info.firmware"
           );
         }
       }
-      if (nc == null ? void 0 : nc.storage) {
+      if (nc?.storage) {
         const st = nc.storage;
         await this.setAndCreateState(
           `${serverId}.storage.num_users`,
@@ -604,7 +602,7 @@ class NextcloudMonitoring extends utils.Adapter {
           "value"
         );
       }
-      if (nc == null ? void 0 : nc.shares) {
+      if (nc?.shares) {
         const sh = nc.shares;
         await this.setAndCreateState(
           `${serverId}.shares.num_shares`,
@@ -699,7 +697,7 @@ class NextcloudMonitoring extends utils.Adapter {
             }
           }
           const apcu = srv.php.apcu || srv.apcu;
-          if (apcu == null ? void 0 : apcu.cache) {
+          if (apcu?.cache) {
             await this.setAndCreateState(
               `${serverId}.server.php.apcu.entries`,
               "APCu Entries",

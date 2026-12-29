@@ -45,6 +45,10 @@ class NextcloudApiClient {
     this.skipApps = skipApps;
     this.skipUpdate = skipUpdate;
   }
+  domain;
+  token;
+  skipApps;
+  skipUpdate;
   /**
    * Formatiert Rohwerte in MB oder GB.
    *
