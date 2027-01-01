@@ -184,7 +184,7 @@ If you encounter any **bugs**, have **feature requests**, or want to suggest **i
 ## License
 MIT License
 
-Copyright (c) 2026 H5N1v2 <h5n1@iknox.de>
+Copyright (c) 2026-2027 H5N1v2 <h5n1@iknox.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
